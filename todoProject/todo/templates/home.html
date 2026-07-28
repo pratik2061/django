@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}Todo Home{% endblock %} 
+
+{% block content %}
+
+<h1>This is home page</h1>
+
+{% comment %} List {% endcomment %} 
+{% for todo in data %}
+
+
+{% comment %} {{}} {% endcomment %}
+{% comment %} {% /%} {% endcomment %}
+<div>
+  <p>{{todo.taskName}}</p>
+  <img width="100" height="100" src="{{todo.image.url}}" alt="" />
+  <a href="{% url 'todo_details' todo.id %}">
+    <button>
+      View More..
+    </button>
+  </a>
+</div>
+
+{% endfor %}
+ {% endblock %}

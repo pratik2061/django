@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block title %}Todo Details{% endblock %}
+
+{% block content %}
+
+<h1>Task Name is = {{todo.taskName}}</h1>
+<p>Description: {{todo.taskDescription}}</p>
+<p>Assigned To: {{todo.assignedTo}}</p>
+<p>Task Type: {{todo.taskType}}</p>
+<p>Created At: {{todo.createdAt}}</p>
+<p>Completed At: {{todo.completedTo}}</p>
+
+{% endblock %}

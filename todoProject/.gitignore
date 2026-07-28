@@ -1,0 +1,7 @@
+media/
+db*
+
+todoProject/__pycache__/
+todoProject/todo/migrations/
+
+todoProject/todo/__pycache__/
