@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}Store{% endblock %}
+
+{% block content %}
+<h1>store</h1>
+
+<form method='POST'>
+    {% csrf_token %}
+    {{form}}
+    <button type='submit'>Search</button>
+</form>
+
+{% if stores %}
+    <h1>Stores Available</h1>
+    <ul>
+        {% for store in stores %}
+            <li>{{store.name}} ----- {{store.location}}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No store available..</p>
+{% endif %}
+{% endblock %}
