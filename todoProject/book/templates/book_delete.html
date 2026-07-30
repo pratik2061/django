@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}Delete{% endblock %}
+
+{% block content %}
+
+<h1>Delete this Book : {{book.name}}</h1>
+<p>Disclaimer: This process cannot be undone.</p>
+
+<form method='POST'>
+    {% csrf_token %}
+    <button type='submit'>Delete Book</button>
+    <a href="{% url 'book' %}">Cancel</a>
+</form>
+
+
+{% endblock %}

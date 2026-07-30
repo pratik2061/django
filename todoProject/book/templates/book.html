@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}Book List{% endblock %}
+
+
+{% block content %}
+
+<h1>Book Library</h1>
+
+<a href="{% url 'book_create' %}">Add new book</a>
+
+{%if books%}
+
+<ul>
+    {%for book in books %}
+    <li>
+        <a href="{% url 'book_detail' book.id  %}">View detail</a>
+        <p>by {{book.author}}- Rs. {{book.price}}</p>
+    </li>
+    {% endfor %}
+</ul>
+
+{% else %}
+<p>No Books Available</p>
+
+{% endif %}
+
+
+{% endblock %}

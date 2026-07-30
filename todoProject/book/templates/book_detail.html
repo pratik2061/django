@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+
+{% block title %}Book Detail Page{% endblock %}
+
+{% block content %}
+
+<h1>{{book.name}}</h1>
+<p><strong>Author:</strong>{{book.author}}</p>
+<p><strong>Description:</strong>{{book.description}}</p>
+<p><strong>Price:</strong>{{book.price}}</p>
+<p><strong>Published Date:</strong>{{book.publishedDate}}</p>
+
+
+<a href="{% url 'book_update' book.id%}">Edit</a>
+<a href="{%url 'book_delete' book.id%}">Delete</a>
+<a href="{% url 'book' %}">Back to List</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}Add Book Page{% endblock %}
+
+{% block content %}
+
+<form method='POST'>
+    {% csrf_token %}
+    {{ form }}
+    <button type='submit'>Add Book</button>
+</form>
+
+<a href="{% url 'book'%}">Cancel</a>
+
+{% endblock %}

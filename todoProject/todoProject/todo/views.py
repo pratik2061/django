@@ -20,7 +20,7 @@ def store(request):
         form = ProductForm(request.POST)
         if form.is_valid():
             product_list = form.cleaned_data['productList']
-            store = ProductStore.objects.filter(ProductStore=product_list)
+            store = ProductStore.objects.filter(product=product_list)
     else:
         form=ProductForm()
     return render(request, 'store.html',{'stores':store,'form':form})
