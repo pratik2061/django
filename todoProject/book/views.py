@@ -7,12 +7,12 @@ from .forms import BookForm
 #Read Operations
 def book_list(request):
     books = Book.objects.all()
-    return render(request, 'book.html',{'books':books})
+    return render(request, 'book/book.html', {'books': books})
 
 #Read Operation with unique Id 
 def Book_detail(request,id):
     book = get_object_or_404(Book, pk=id)
-    return render(request,'book_detail.html',{'book':book})
+    return render(request, 'book/book_detail.html', {'book': book})
 
 #CREATE operation
 def Book_create(request):
@@ -23,7 +23,7 @@ def Book_create(request):
             return redirect('book')
     else:
         form = BookForm()
-    return render(request,'book_form.html',{'form':form})
+    return render(request, 'book/book_form.html', {'form': form})
 
 
 #Update Operation
@@ -36,7 +36,7 @@ def Book_update(request,id):
             return redirect('book')
     else:
         form =BookForm(instance=book)
-    return render(request,'book_form.html',{'form':form})
+    return render(request, 'book/book_form.html', {'form': form})
 
 #Delete operation
 def Book_delete(request,id):
@@ -44,5 +44,4 @@ def Book_delete(request,id):
     if request.method == 'POST':
         book.delete()
         return redirect('book')
-    return render(request,'book_delete.html',{'book':book})
-    
+    return render(request, 'book/book_delete.html', {'book': book})
