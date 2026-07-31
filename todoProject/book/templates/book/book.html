@@ -1,6 +1,11 @@
 {% extends "layout.html" %}
+{% load static %}
 
 {% block title %}Book List{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/book.css' %}/">
+{% endblock %}
 
 
 {% block content %}
