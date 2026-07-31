@@ -1,15 +1,31 @@
 {% extends "book/layout.html" %}
+{% load static %}
 
-{% block title %}Add Book Page{% endblock %}
+{% block title %}Add Book{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'book/css/book_form.css' %}">
+{% endblock %}
 
 {% block content %}
 
-<form method='POST'>
-    {% csrf_token %}
-    {{ form }}
-    <button type='submit'>Add Book</button>
-</form>
+<div class="container">
 
-<a href="{% url 'book'%}">Cancel</a>
+    <h1>📚 Add New Book</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">
+            Add Book
+        </button>
+    </form>
+
+    <a href="{% url 'book' %}" class="cancel-btn">
+        ← Cancel
+    </a>
+
+</div>
 
 {% endblock %}

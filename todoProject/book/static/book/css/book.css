@@ -1,3 +1,146 @@
-h1{
-    color: #333;
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f4f7fb;
+  color: #333;
+}
+
+/* Container */
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 50px auto;
+}
+
+/* Header */
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.top-bar h1 {
+  font-size: 38px;
+  color: #1e293b;
+}
+
+.add-book {
+  text-decoration: none;
+  background: #2563eb;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.add-book:hover {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+}
+
+/* Book Grid */
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 30px;
+}
+
+/* Card */
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.35s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+}
+
+/* Book Icon */
+
+.book-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+/* Title */
+
+.card h2 {
+  font-size: 24px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+/* Author */
+
+.author {
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+/* Price */
+
+.price {
+  font-size: 24px;
+  color: #16a34a;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Button */
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #111827;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #2563eb;
+}
+
+/* Empty */
+
+.empty {
+  background: white;
+  padding: 80px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .top-bar h1 {
+    font-size: 30px;
+  }
 }
