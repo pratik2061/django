@@ -1,20 +1,25 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Book
 from .forms import BookForm
+from django.contrib.auth.decorators import login_required
+
 # Create your views here.
 
 
 #Read Operations
+@login_required
 def book_list(request):
     books = Book.objects.all()
     return render(request, 'book/book.html', {'books': books})
 
 #Read Operation with unique Id 
+@login_required
 def Book_detail(request,id):
     book = get_object_or_404(Book, pk=id)
     return render(request, 'book/book_detail.html', {'book': book})
 
 #CREATE operation
+@login_required
 def Book_create(request):
     if request.method =='POST':
         form = BookForm(request.POST)
@@ -27,6 +32,7 @@ def Book_create(request):
 
 
 #Update Operation
+@login_required
 def Book_update(request,id):
     book= get_object_or_404(Book,pk=id)
     if request.method == 'POST':
@@ -39,6 +45,7 @@ def Book_update(request,id):
     return render(request, 'book/book_form.html', {'form': form})
 
 #Delete operation
+@login_required
 def Book_delete(request,id):
     book= get_object_or_404(Book,pk=id)
     if request.method == 'POST':

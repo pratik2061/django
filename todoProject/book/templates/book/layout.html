@@ -9,6 +9,17 @@
     {% block css %}{% endblock %}
 </head>
 <body>
+    <nav>
+        <a href="{%url 'book'%}">Books</a>
+
+        {% if user.is_authenticated %}
+            <span>Hi , {{user.username}}</span>
+            <a href="{% url 'logout' %}">Logout</a>
+        {%else%}
+            <a href="{% url 'login'%}">Login</a>
+            <a href="{% url 'register'%}">Register</a>
+        {%endif%}
+    </nav>
     {% block content %}{% endblock %}
 </body>
 </html>
