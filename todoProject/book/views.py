@@ -48,7 +48,9 @@ def Book_create(request):
     if request.method =='POST':
         form = BookForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            book = form.save(commit=False)
+            book.owner = request.user
+            book.save()
             return redirect('book')
     else:
         form = BookForm()
@@ -58,7 +60,7 @@ def Book_create(request):
 #Update Operation
 @login_required
 def Book_update(request,id):
-    book= get_object_or_404(Book,pk=id)
+    book= get_object_or_404(Book,pk=id,owner=request.user)
     if request.method == 'POST':
         form = BookForm(request.POST, request.FILES, instance=book)
         if form.is_valid():
@@ -71,7 +73,7 @@ def Book_update(request,id):
 #Delete operation
 @login_required
 def Book_delete(request,id):
-    book= get_object_or_404(Book,pk=id)
+    book= get_object_or_404(Book,pk=id,owner=request.user)
     if request.method == 'POST':
         book.delete()
         return redirect('book')
