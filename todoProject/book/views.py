@@ -1,7 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Book
-from .forms import BookForm
+from .forms import BookForm, ReviewForm
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q, Avg
 
 # Create your views here.
 
@@ -9,20 +10,43 @@ from django.contrib.auth.decorators import login_required
 #Read Operations
 @login_required
 def book_list(request):
-    books = Book.objects.all()
-    return render(request, 'book/book.html', {'books': books})
+    query = request.GET.get('q')
+    if query:
+        books = Book.objects.filter(Q(title__icontains=query) | Q(author__icontains=query))
+    else:
+        books = Book.objects.all()
+    return render(request, 'book/book.html', {'books': books, 'query': query})
 
 #Read Operation with unique Id 
 @login_required
 def Book_detail(request,id):
     book = get_object_or_404(Book, pk=id)
-    return render(request, 'book/book_detail.html', {'book': book})
+    reviews = book.reviews.all().order_by('-created_at')
+    avg_rating = reviews.aggregate(Avg('rating'))['rating__avg']
+
+    if request.method == 'POST':
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            review = form.save(commit=False)
+            review.book = book
+            review.user = request.user
+            review.save()
+            return redirect('book_detail', id=book.id)
+    else:
+        form = ReviewForm()
+
+    return render(request, 'book/book_detail.html', {
+        'book': book,
+        'reviews': reviews,
+        'avg_rating': avg_rating,
+        'form': form,
+    })
 
 #CREATE operation
 @login_required
 def Book_create(request):
     if request.method =='POST':
-        form = BookForm(request.POST)
+        form = BookForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect('book')
@@ -36,7 +60,7 @@ def Book_create(request):
 def Book_update(request,id):
     book= get_object_or_404(Book,pk=id)
     if request.method == 'POST':
-        form = BookForm(request.POST, instance=book)
+        form = BookForm(request.POST, request.FILES, instance=book)
         if form.is_valid():
             form.save()
             return redirect('book')

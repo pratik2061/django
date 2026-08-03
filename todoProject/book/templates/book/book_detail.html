@@ -13,9 +13,22 @@
 
     <div class="book-card">
 
-        <div class="book-icon">📖</div>
+        <div class="book-icon" style="margin-bottom: 20px;">
+            {% if book.cover %}
+                <img src="{{ book.cover.url }}" alt="{{ book.title }} cover" style="max-width: 100%; height: auto; max-height: 300px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            {% else %}
+                📖
+            {% endif %}
+        </div>
 
         <h1>{{ book.name }}</h1>
+        <div style="text-align: center; margin-bottom: 20px; color: var(--primary);">
+            {% if avg_rating %}
+                <strong>⭐ {{ avg_rating|floatformat:1 }} / 5</strong>
+            {% else %}
+                <span style="color: #64748b;">No reviews yet</span>
+            {% endif %}
+        </div>
 
         <div class="details">
 
@@ -39,6 +52,35 @@
                 <p>{{ book.publishedDate }}</p>
             </div>
 
+        </div>
+
+        <hr style="border: 0; height: 1px; background: var(--border-color, #cbd5e1); margin: 30px 0;">
+
+        <div class="reviews-section" style="text-align: left; margin-bottom: 30px;">
+            <h2>Reviews</h2>
+            {% if reviews %}
+                {% for review in reviews %}
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <strong>{{ review.user.username }}</strong>
+                            <span style="color: var(--primary);">⭐ {{ review.rating }}/5</span>
+                        </div>
+                        <p style="margin: 0; color: #475569;">{{ review.comment }}</p>
+                        <small style="color: #94a3b8; display: block; margin-top: 10px;">{{ review.created_at|date:"F j, Y" }}</small>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #64748b; font-style: italic;">Be the first to review this book!</p>
+            {% endif %}
+        </div>
+
+        <div class="review-form-section" style="text-align: left; margin-bottom: 30px; background: #f1f5f9; padding: 20px; border-radius: 8px;">
+            <h3>Leave a Review</h3>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="submit-review-btn" style="margin-top: 10px;">Submit Review</button>
+            </form>
         </div>
 
         <div class="buttons">

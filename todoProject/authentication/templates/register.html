@@ -1,15 +1,21 @@
 {% extends "book/layout.html" %}
-{% block title %}Register{% endblock %}
+{% block title %}Register | BookHaven{% endblock %}
 
 {% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1>Create an Account</h1>
+        <p class="auth-subtitle">Join us to start managing your library</p>
 
-<h1>Create an Account</h1>
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit" class="auth-form-btn">Register</button>
+        </form>
 
-<form method='POST'>
-    {% csrf_token %}
-    {{ form}}
-    <button type="submit">Register</button>
-</form>
-<p>Already have an account? <a href="{% url 'login' %}">Login Here</a></p>
-
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{% url 'login' %}">Login Here</a></p>
+        </div>
+    </div>
+</div>
 {% endblock %}

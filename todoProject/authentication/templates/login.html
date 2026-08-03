@@ -1,15 +1,22 @@
 {% extends "book/layout.html" %}
 
-{% block title %}Login Page{% endblock %}
+{% block title %}Login {% endblock %}
 
 {% block content %}
-<h1>Login</h1>
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1>Welcome Back</h1>
+        <p class="auth-subtitle">Please enter your details to sign in</p>
 
-<form method='POST'>
-    {% csrf_token %}
-    {{form}}
-    <button type='submit'>Login</button>
-</form>
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit" class="auth-form-btn">Sign In</button>
+        </form>
 
-<p>Dont Have an Account? <a href="{% url 'register'%}">Register Here</a></p>
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="{% url 'register' %}">Register Here</a></p>
+        </div>
+    </div>
+</div>
 {% endblock %}

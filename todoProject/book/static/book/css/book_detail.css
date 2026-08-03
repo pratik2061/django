@@ -103,6 +103,52 @@ body {
   background: #4b5563;
 }
 
+.review-input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: #fff;
+  transition: border-color 0.3s;
+}
+
+.review-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.review-form-section h3 {
+  margin-bottom: 15px;
+  color: #1e293b;
+}
+
+.review-form-section form p {
+  margin-bottom: 15px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.submit-review-btn {
+  background: #10b981;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.submit-review-btn:hover {
+  background: #059669;
+}
+
 @media (max-width: 768px) {
   .book-card {
     padding: 25px;

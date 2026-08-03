@@ -12,11 +12,17 @@
 <div class="container">
 
     <div class="top-bar">
-        <h1>📚 Book Library</h1>
+        <h1>📚 Books </h1>
 
-        <a href="{% url 'book_create' %}" class="add-book">
-            + Add Book
-        </a>
+        <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+            <form method="GET" action="{% url 'book' %}" style="display: flex; gap: 8px;">
+                <input type="text" name="q" value="{{ query|default_if_none:'' }}" placeholder="Search title or author..." style="padding: 10px; border-radius: 8px; border: 1px solid var(--border-color, #cbd5e1); outline: none; font-family: inherit;">
+                <button type="submit" class="btn" style="padding: 10px 15px;">Search</button>
+            </form>
+            <a href="{% url 'book_create' %}" class="add-book">
+                + Add Book
+            </a>
+        </div>
     </div>
 
     {% if books %}
@@ -28,7 +34,11 @@
         <div class="card">
 
             <div class="book-icon">
-                📖
+                {% if book.cover %}
+                    <img src="{{ book.cover.url }}" alt="{{ book.title }} cover" style="max-width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+                {% else %}
+                    📖
+                {% endif %}
             </div>
 
             <h2>{{ book.title }}</h2>
@@ -54,7 +64,12 @@
     {% else %}
 
     <div class="empty">
-        <h2>No Books Available 📚</h2>
+        {% if query %}
+            <h2>No books match your search "{{ query }}". 🔍</h2>
+            <p style="margin-top: 10px;"><a href="{% url 'book' %}" style="color: var(--primary); text-decoration: none;">Clear Search</a></p>
+        {% else %}
+            <h2>No Books Available 📚</h2>
+        {% endif %}
     </div>
 
     {% endif %}
